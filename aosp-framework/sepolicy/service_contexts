@@ -1,0 +1,4 @@
+# Draft AOSP SELinux service_contexts mapping for AegisSecurityService
+# Target (verify on checked-out AOSP branch): system/sepolicy/private/service_contexts
+
+aegis_security                            u:object_r:aegis_security_service:s0

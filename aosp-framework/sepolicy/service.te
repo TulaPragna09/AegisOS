@@ -1,0 +1,4 @@
+# Draft AOSP SELinux type declaration for AegisSecurityService
+# Target (verify on checked-out AOSP branch): system/sepolicy/private/service.te
+
+type aegis_security_service, system_server_service, service_manager_type;

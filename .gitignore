@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+ml/datasets/raw/
+ml/datasets/processed/*.csv
+ml/artifacts/*.pkl
+ml/artifacts/*.joblib
+
+# Java / Gradle / Android
+.gradle/
+**/build/
+client-app/build-cache/
+local.properties
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+.idea/
+*.iml
+captures/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.log

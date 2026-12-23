@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.aegis.client"
+    android:versionCode="1"
+    android:versionName="1.0-planB">
+
+    <uses-sdk
+        android:minSdkVersion="29"
+        android:targetSdkVersion="34" />
+
+    <!-- Declared locally for Plan B pre-AOSP Binder permission testing;
+         in Plan A these permissions are owned by the Android framework manifest. -->
+    <permission
+        android:name="android.permission.ACCESS_AEGIS_SECURITY"
+        android:protectionLevel="signature" />
+    <permission
+        android:name="android.permission.MANAGE_AEGIS_SECURITY"
+        android:protectionLevel="signature" />
+
+    <uses-permission android:name="android.permission.ACCESS_AEGIS_SECURITY" />
+    <uses-permission android:name="android.permission.MANAGE_AEGIS_SECURITY" />
+    <!-- Used only when the user explicitly selects an installed app to inspect in App Risk Analyzer -->
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <application
+        android:allowBackup="false"
+        android:icon="@drawable/ic_aegis_shield"
+        android:label="@string/app_name"
+        android:theme="@style/AegisTheme">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Plan B ONLY: Separate process Binder staging host mirroring IAegisSecurityService.
+             Never claimed to be system_server. Replaced by real system_server service in Plan A. -->
+        <service
+            android:name=".staging.StagingAegisBinderService"
+            android:exported="false"
+            android:process=":aegis_staging" />
+    </application>
+</manifest>

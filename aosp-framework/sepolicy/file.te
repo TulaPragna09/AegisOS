@@ -1,0 +1,4 @@
+# Draft AOSP SELinux file type for AegisOS exported ML model assets
+# Target (verify on checked-out AOSP branch): system/sepolicy/private/file.te
+
+type aegis_model_file, file_type, system_file_type;

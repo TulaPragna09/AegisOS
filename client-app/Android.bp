@@ -1,0 +1,20 @@
+// AOSP Soong blueprint for AegisClient privileged system application.
+// Target directory in AOSP (verify on target branch): packages/apps/AegisClient/Android.bp
+// Uses AOSP framework IAegisSecurityService / AegisSecurityManager directly (excludes Plan B staging).
+
+android_app {
+    name: "AegisClient",
+    srcs: [
+        "src/com/aegis/client/MainActivity.java",
+        "src/com/aegis/client/AegisClientBridge.java",
+    ],
+    resource_dirs: ["res"],
+    manifest: "AndroidManifest.aosp.xml",
+    platform_apis: true,
+    certificate: "platform",
+    privileged: true,
+    optimize: {
+        enabled: false,
+    },
+    required: ["privapp-permissions-aegis.xml"],
+}

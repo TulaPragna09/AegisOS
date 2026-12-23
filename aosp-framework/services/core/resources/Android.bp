@@ -1,0 +1,25 @@
+// AOSP Soong blueprint for installing AegisOS offline-trained ML bundles
+// into /system/etc/aegis/models/ inside system.img.
+// Target directory in AOSP (verify on target branch):
+//   vendor/aegis/models/Android.bp  (or frameworks/base/services/core/resources/aegis_models/)
+
+prebuilt_etc {
+    name: "aegis_url_phishing_model",
+    src: "aegis_models/url_phishing_model.json",
+    relative_install_path: "aegis/models",
+    filename: "url_phishing_model.json",
+}
+
+prebuilt_etc {
+    name: "aegis_sms_phishing_model",
+    src: "aegis_models/sms_phishing_model.json",
+    relative_install_path: "aegis/models",
+    filename: "sms_phishing_model.json",
+}
+
+prebuilt_etc {
+    name: "aegis_app_risk_model",
+    src: "aegis_models/app_risk_model.json",
+    relative_install_path: "aegis/models",
+    filename: "app_risk_model.json",
+}

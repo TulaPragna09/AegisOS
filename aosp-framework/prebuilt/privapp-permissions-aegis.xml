@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Privileged app permission allowlist for AegisClient (com.aegis.client).
+    Required on Android 9+ (PrivAppPermissionEnforcement): omitting this file
+    while installing AegisClient as a privileged app causes system_server boot failure.
+    Target install path: /system/etc/permissions/privapp-permissions-aegis.xml
+-->
+<permissions>
+    <privapp-permissions package="com.aegis.client">
+        <permission name="android.permission.ACCESS_AEGIS_SECURITY" />
+        <permission name="android.permission.MANAGE_AEGIS_SECURITY" />
+        <permission name="android.permission.QUERY_ALL_PACKAGES" />
+    </privapp-permissions>
+</permissions>

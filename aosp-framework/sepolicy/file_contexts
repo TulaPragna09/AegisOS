@@ -1,0 +1,4 @@
+# Draft AOSP SELinux file_contexts mapping for AegisOS ML model bundles
+# Target (verify on checked-out AOSP branch): system/sepolicy/private/file_contexts
+
+/system/etc/aegis/models(/.*)?            u:object_r:aegis_model_file:s0

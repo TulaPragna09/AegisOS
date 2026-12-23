@@ -1,0 +1,15 @@
+# Draft AOSP SELinux rules for system_server and privileged client domain
+# Target (verify on checked-out AOSP branch):
+#   system/sepolicy/private/system_server.te
+#   system/sepolicy/private/priv_app.te
+
+# Allow system_server to publish and look up aegis_security in ServiceManager
+allow system_server aegis_security_service:service_manager { add find };
+
+# Allow system_server read-only access to exported ML model assets in /system/etc/aegis/models
+allow system_server aegis_model_file:dir r_dir_perms;
+allow system_server aegis_model_file:file r_file_perms;
+
+# Allow only privileged platform-signed apps (priv_app) to look up aegis_security.
+# untrusted_app is intentionally NOT granted service_manager find access.
+allow priv_app aegis_security_service:service_manager find;

@@ -1,0 +1,8 @@
+// Soong blueprint for installing AegisClient privileged permission allowlist
+// into /system/etc/permissions/privapp-permissions-aegis.xml
+
+prebuilt_etc {
+    name: "privapp-permissions-aegis.xml",
+    src: "privapp-permissions-aegis.xml",
+    sub_dir: "permissions",
+}
